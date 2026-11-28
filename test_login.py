@@ -47,7 +47,10 @@ def test_product_is_displayed_in_cart(page: Page):
     page.locator('[data-test="shopping-cart-link"]').click()
 
     expect(page).to_have_url("https://www.saucedemo.com/cart.html")
-    expect(page.locator('[data-test="inventory-item-name"]')).to_have_text(
+
+    cart = page.locator('[data-test="cart-list"]')
+    expect(cart).to_be_visible()
+    expect(cart.locator('[data-test="inventory-item-name"]')).to_have_text(
         "Sauce Labs Backpack"
     )
 
