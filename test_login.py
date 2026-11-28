@@ -56,7 +56,7 @@ def test_product_is_displayed_in_cart(page: Page):
 
 
 def test_login_with_invalid_password(page: Page):
-    page.goto("https://www.saucedemo.com/")
+    page.goto("https://www.saucedemo.com/incorrect.htmlgit add .")
 
     page.locator('[data-test="username"]').fill("standard_user")
     page.locator('[data-test="password"]').fill("wrong_password")
